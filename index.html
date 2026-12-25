@@ -159,10 +159,11 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
 .grid{display:grid;gap:clamp(10px,1.8vw,18px)}
 .grid.players{grid-template-columns:repeat(3,1fr)}
 .grid.teams{grid-template-columns:repeat(2,1fr)}
+.cell{display:flex;gap:clamp(6px,1vw,10px);min-height:clamp(150px,24vh,250px);min-width:0}
 .box{
   --c:#7c3aed;
   position:relative;overflow:hidden;border-radius:var(--r);cursor:pointer;
-  min-height:clamp(150px,24vh,250px);padding:14px;
+  flex:1;min-width:0;padding:14px;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   user-select:none;-webkit-user-select:none;
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.04) 60%);
@@ -174,7 +175,7 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
 .box::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.28;right:-20%;top:-30%;pointer-events:none}
 .box:hover{border-color:color-mix(in srgb,var(--c) 70%,#fff);box-shadow:0 10px 40px color-mix(in srgb,var(--c) 40%,transparent)}
 .box:active{transform:scale(.965)}
-.grid.teams .box{min-height:clamp(260px,46vh,430px)}
+.grid.teams .cell{min-height:clamp(260px,46vh,430px)}
 .name{
   position:relative;z-index:2;width:100%;max-width:90%;text-align:center;background:rgba(0,0,0,.28);
   border:1px solid transparent;border-radius:999px;padding:7px 12px;outline:0;font-weight:700;font-size:.95rem;cursor:text;
@@ -198,6 +199,21 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
 .minus:hover{opacity:1;background:rgba(255,255,255,.15)}
 .box.won{border-color:#ffd666;box-shadow:0 0 50px rgba(255,214,102,.55);transform:scale(1.02)}
 .box.lost{opacity:.45;filter:grayscale(.6)}
+.box.penalty{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* Warning buttons */
+.warns{display:flex;flex-direction:column;gap:clamp(5px,.8vw,8px);width:clamp(36px,5.2vw,54px);flex:none}
+.w{
+  flex:1;min-height:30px;display:grid;place-items:center;border-radius:14px;font-weight:700;font-size:.85rem;color:var(--mut);
+  background:var(--glass);border:1px solid var(--glass-b);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .12s,background .2s,box-shadow .2s;user-select:none;-webkit-user-select:none;
+}
+.w:active{transform:scale(.9)}
+.w.on{color:#fff;background:linear-gradient(160deg,#f59e0b,#ef4444);border-color:rgba(254,202,202,.8);box-shadow:0 0 16px rgba(239,68,68,.65)}
+.btn.ghost.clr{border-color:rgba(248,113,113,.8);color:#fecaca}
+.btn.ghost.clr:hover{background:rgba(248,113,113,.15)}
 
 /* ===== Winner overlay ===== */
 .overlay{
@@ -260,10 +276,43 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
 @media (min-width:1500px){
   main,.top{width:min(1320px,calc(100% - 48px))}
 }
-@media (max-height:520px) and (orientation:landscape){
-  .stage{margin-top:20px;--size:clamp(150px,36vh,240px)}
-  .box{min-height:130px}
-  .grid.teams .box{min-height:200px}
+/* ===== Phone landscape: everything fits in one screen ===== */
+@media (orientation:landscape) and (max-height:560px){
+  .top{top:6px;margin-top:6px;padding:6px 12px;flex-wrap:nowrap;border-radius:999px}
+  .logo{order:0}
+  .tabs{order:0;width:auto;justify-content:flex-start}
+  .tab{flex:none;padding:7px 16px;font-size:.8rem}
+  .mute{order:0;margin-left:0;width:34px;height:34px}
+  main{padding:8px 0 10px;min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);display:flex;flex-direction:column}
+  .panel.active{display:flex;flex-direction:column;flex:1;min-height:0}
+  .head{display:none}
+  .controls{padding:7px 10px;gap:8px;margin-bottom:8px;border-radius:20px;flex-wrap:nowrap}
+  .controls .btn{flex:none;padding:9px 14px;font-size:.78rem}
+  .tgt{flex:1 1 110px;min-width:0;padding:2px 4px 2px 12px}
+  .tgt span{font-size:.72rem}
+  .tgt input{padding:7px 4px;font-size:.9rem}
+  .badge{flex:none;margin-left:0;padding:7px 12px;font-size:.76rem}
+  .grid{flex:1;min-height:0;gap:8px}
+  .grid.players{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+  .grid.teams{grid-template-columns:repeat(2,1fr);grid-template-rows:1fr}
+  .cell,.grid.teams .cell{min-height:0}
+  .box{padding:8px;border-radius:16px}
+  .name{padding:4px 10px;font-size:.78rem}
+  .score{font-size:clamp(1.8rem,15vh,4rem)}
+  .grid.teams .score{font-size:clamp(3rem,32vh,8rem)}
+  .tap{display:none}
+  .minus{width:22px;height:22px;top:5px;right:5px;font-size:.8rem}
+  .grid.players .warns{display:grid;grid-template-columns:1fr 1fr;width:clamp(54px,8vw,70px);gap:5px}
+  .w{min-height:0;border-radius:10px;font-size:.78rem}
+  /* coin: coin left, controls right */
+  .coin-wrap{flex:1;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:6px;padding:8px 16px;align-content:center}
+  .stage{grid-column:1;grid-row:1 / span 5;--size:clamp(140px,46vh,250px);margin-top:clamp(18px,10vh,50px)}
+  .coin-wrap > :not(.stage){grid-column:2}
+  .result{min-height:56px}
+  .result .val{font-size:clamp(1.8rem,9vh,2.6rem)}
+  .btn{padding:10px 22px}
+  .stat{padding:5px 12px;font-size:.78rem}
+  .hist{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){
   .blob,.spark,.rays,.trophy{animation:none}
@@ -339,6 +388,7 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
     <div class="controls glass">
       <label class="tgt"><span>Target Point</span><input type="number" inputmode="numeric" min="1" placeholder="যেমন: 10"></label>
       <button class="btn grad set">Set Target</button>
+      <button class="btn ghost clr">✕ Remove Target</button>
       <button class="btn ghost reset">↻ Refresh</button>
       <div class="badge">Target: <b>—</b></div>
     </div>
@@ -354,6 +404,7 @@ main{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:clamp(18px,4vh,44
     <div class="controls glass">
       <label class="tgt"><span>Target Point</span><input type="number" inputmode="numeric" min="1" placeholder="যেমন: 21"></label>
       <button class="btn grad set">Set Target</button>
+      <button class="btn ghost clr">✕ Remove Target</button>
       <button class="btn ghost reset">↻ Refresh</button>
       <div class="badge">Target: <b>—</b></div>
     </div>
@@ -392,9 +443,42 @@ const store = {
 
 /* ================= SOUND ================= */
 // ফাইলগুলো repo-র sounds/ ফোল্ডারে রাখুন
-const SOUND_FILES = { win: 'sounds/asdf1.mp3', point: 'sounds/asdf2.mp3', flip: 'sounds/asdf3.mp3' };
-const pool = {};
-for (const k in SOUND_FILES) { const a = new Audio(SOUND_FILES[k]); a.preload = 'auto'; pool[k] = a; }
+// Web Audio API: sound আগে থেকেই decode হয়ে মেমরিতে থাকে, তাই click করার সাথে সাথে বাজে (delay হয় না)
+const SOUND_SRC = {
+  win:   ['sounds/asdf1.mp3'],
+  point: ['sounds/asdf2.mp3'],
+  flip:  ['sounds/asdf3.mp3'],
+  warn:  ['sounds/asdf4.mp4', 'sounds/asdf4.mp3']
+};
+const AC = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+try { ctx = AC ? new AC({ latencyHint: 'interactive' }) : null; } catch { ctx = null; }
+const buffers = {}, fallback = {};
+for (const k in SOUND_SRC) {           // বিকল্প (fallback) হিসেবে সাধারণ Audio
+  const srcs = SOUND_SRC[k]; let n = 0;
+  const a = new Audio(); a.preload = 'auto'; a.src = srcs[0];
+  a.addEventListener('error', () => { if (++n < srcs.length) { a.src = srcs[n]; a.load(); } });
+  fallback[k] = a;
+}
+async function loadBuffer(k) {
+  if (!ctx) return;
+  for (const src of SOUND_SRC[k]) {
+    try {
+      const r = await fetch(src); if (!r.ok) continue;
+      const ab = await r.arrayBuffer();
+      buffers[k] = await new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej));
+      return;
+    } catch {}
+  }
+}
+for (const k in SOUND_SRC) loadBuffer(k);
+function unlockAudio() {
+  if (!ctx || ctx.state === 'running') return;
+  ctx.resume().catch(() => {});
+  try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch {}
+}
+['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => addEventListener(ev, unlockAudio, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
 let muted = store.get('gh_muted', false);
 const muteBtn = $('#muteBtn');
 const paintMute = () => { muteBtn.textContent = muted ? '🔇' : '🔊'; };
@@ -402,7 +486,14 @@ paintMute();
 muteBtn.onclick = () => { muted = !muted; store.set('gh_muted', muted); paintMute(); };
 function play(k) {
   if (muted) return;
-  try { const a = pool[k].cloneNode(); a.currentTime = 0; const p = a.play(); if (p) p.catch(() => {}); } catch {}
+  if (ctx && buffers[k]) {
+    try {
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      const s = ctx.createBufferSource(); s.buffer = buffers[k]; s.connect(ctx.destination); s.start(0);
+      return;
+    } catch {}
+  }
+  try { const a = fallback[k].cloneNode(); const p = a.play(); if (p) p.catch(() => {}); } catch {}
 }
 
 /* ================= TOAST ================= */
@@ -470,7 +561,7 @@ function Counter({ id, n, names, accents }) {
   const labels = Array.isArray(nm) && nm.length === n ? nm : names.slice();
   let target = store.get('gh_target_' + id, 0);
   let scores = Array(n).fill(0), locked = false;
-  const boxes = [];
+  const boxes = [], warnN = Array(n).fill(0), warnEls = [];
 
   const paintTarget = () => { badge.textContent = target > 0 ? target : '—'; input.value = target > 0 ? target : ''; };
 
@@ -486,7 +577,16 @@ function Counter({ id, n, names, accents }) {
     nameEl.addEventListener('keydown', e => { if (e.key === 'Enter') nameEl.blur(); });
     $('.minus', b).addEventListener('click', e => { e.stopPropagation(); sub(i); });
     b.addEventListener('click', e => { if (e.target.closest('.name,.minus')) return; add(i); });
-    grid.appendChild(b); boxes.push(b);
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const ws = document.createElement('div'); ws.className = 'warns';
+    warnEls[i] = [];
+    for (let k = 1; k <= 4; k++) {
+      const w = document.createElement('button');
+      w.type = 'button'; w.className = 'w'; w.textContent = k; w.setAttribute('aria-label', 'Warning ' + k);
+      w.addEventListener('click', () => warn(i, w));
+      ws.appendChild(w); warnEls[i].push(w);
+    }
+    cell.append(b, ws); grid.appendChild(cell); boxes.push(b);
   }
 
   function paint(i, pop) {
@@ -507,8 +607,24 @@ function Counter({ id, n, names, accents }) {
     } else play('point');
   }
   function sub(i) { if (locked || scores[i] <= 0) return; scores[i]--; paint(i, true); }
+  function clearWarns(i) { warnN[i] = 0; warnEls[i].forEach(w => w.classList.remove('on')); }
+  // ৪টা warning button চাপা হলে ১ পয়েন্ট কাটা যায়
+  function warn(i, btn) {
+    if (locked || btn.classList.contains('on')) return;
+    btn.classList.add('on'); warnN[i]++; play('warn');
+    if (warnN[i] >= 4) {
+      setTimeout(() => {
+        if (warnN[i] < 4) return;            // ইতিমধ্যে Refresh হয়ে গেছে
+        if (scores[i] > 0) scores[i]--;
+        paint(i, true); clearWarns(i);
+        boxes[i].classList.remove('penalty'); void boxes[i].offsetWidth; boxes[i].classList.add('penalty');
+        toast((labels[i] || names[i]) + ': ৪টা warning → −1 point');
+      }, 450);
+    }
+  }
   function reset() {
     scores.fill(0); locked = false;
+    for (let i = 0; i < n; i++) clearWarns(i);
     boxes.forEach(b => b.classList.remove('won', 'lost'));
     paintAll();
   }
@@ -521,6 +637,11 @@ function Counter({ id, n, names, accents }) {
   };
   input.addEventListener('keydown', e => { if (e.key === 'Enter') $('.set', root).click(); });
   $('.reset', root).onclick = () => { hideWin(); reset(); toast('Refreshed ✓'); };
+  $('.clr', root).onclick = () => {
+    if (target <= 0) { toast('কোনো Target set করা নেই'); return; }
+    target = 0; store.set('gh_target_' + id, 0); paintTarget(); paintAll();
+    toast('Target মুছে ফেলা হয়েছে');
+  };
   paintTarget();
 }
 Counter({ id: 'players', n: 6, names: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'], accents: ACCENTS });
@@ -568,7 +689,10 @@ function flip() {
   rot = target;
 
   // toss up & down (with small bounce)
-  const h = -Math.min(230, innerHeight * .3);
+  // ছোট screen (landscape) এ coin যেন header এর উপরে না চলে যায়
+  const hdr = $('.top').getBoundingClientRect(), tr = toss.getBoundingClientRect();
+  const room = tr.top - hdr.bottom - tr.height * .225 - 6;
+  const h = -Math.max(24, Math.min(230, innerHeight * .3, room));
   toss.animate([
     { transform: 'translateY(0) scale(1) rotateZ(0deg)', easing: 'cubic-bezier(.2,.75,.4,1)' },
     { transform: `translateY(${h}px) scale(1.45) rotateZ(${tilt}deg)`, offset: .42, easing: 'cubic-bezier(.6,0,.85,.35)' },
